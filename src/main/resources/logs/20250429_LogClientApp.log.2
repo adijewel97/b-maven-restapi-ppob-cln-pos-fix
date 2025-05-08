@@ -1,0 +1,49 @@
+2025-04-29 15:41:57.688 - INFO:  - Send Request Body : [
+    {
+        "type_msg": 2,
+        "mti": "2800",
+        "bit_map": "0010000001010000",
+        "dtl_trans": "20250429154157",
+        "action_code": "001",
+        "mti_len": "007",
+        "switcher_id": "008CA01"
+    }
+]
+2025-04-29 15:41:57.692 - INFO:  - Send Request Body Parsing Type 2: [
+  {
+    "mti": "2800",
+    "bitMap": "0010000001010000",
+    "dtlTrans": "20250429154157",
+    "actionCode": "001",
+    "mtiLen": "007",
+    "switcherId": "008CA01"
+  }
+]
+2025-04-29 15:41:57.915 - INFO: Valid JSON diterima: {"type_msg":2,"mti":"2800","bit_map":"0010000001010000","dtl_trans":"20250429154157","action_code":"001","mti_len":"007","switcher_id":"008CA01"}
+2025-04-29 15:41:57.919 - INFO: INFO: Response JSON: {
+  "Status": "OK",
+  "Info": "Respon diterima.",
+  "ClientInquery": "2800001000000101000020250429154157001007008CA01",
+  "ClientInqueryParsing": [
+    {
+      "mti": "2800",
+      "bit_map": "0010000001010000",
+      "dtl_trans": "20250429154157",
+      "action_code": "001",
+      "apd_len": "007",
+      "switcher_id": "008CA01"
+    }
+  ],
+  "ServerResponse": "28100010000003010000202504291541570000001007008CA01",
+  "serverResponseParsing": [
+    {
+      "mti": "2810",
+      "bit_map": "0010000003010000",
+      "dtl_trans": "20250429154157",
+      "rc": "0000",
+      "action_code": "001",
+      "apd_len": "007",
+      "switcher_id": "008CA01"
+    }
+  ]
+}

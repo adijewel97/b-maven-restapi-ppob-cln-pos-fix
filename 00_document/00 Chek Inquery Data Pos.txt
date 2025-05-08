@@ -1,0 +1,49 @@
+select sum(rptag) rptag, sum(rpbk1)
+from gapura.dpp
+where idpel = '111001252850'
+and TGLTRANS = '20250319'
+--and kdgerak = '11'
+
+select BLTH, rptag, TGLJTTEMPO, rpbk1, rpbk2, rpbk3, to_char(sysdate,'YYYYMMDD') psysdate, :mysql1 rpbk
+from gapura.dpp
+where idpel = '111001252850'
+and TGLTRANS = '20250319'
+
+
+SELECT 
+    BLTH, 
+    rptag, 
+    TGLJTTEMPO, 
+    rpbk1, 
+    rpbk2, 
+    rpbk3, 
+    TO_CHAR(SYSDATE, 'YYYYMMDD') AS psysdate, 
+    CASE 
+        WHEN BLTH = TO_CHAR(SYSDATE, 'YYYYMM') THEN 
+            -- Jika bulan tagihan adalah bulan berjalan
+            CASE 
+                WHEN TO_CHAR(SYSDATE, 'YYYYMMDD') <= 
+                     SUBSTR(TGLJTTEMPO, 5, 4) || SUBSTR(TGLJTTEMPO, 3, 2) || SUBSTR(TGLJTTEMPO, 1, 2) 
+                THEN 0 
+                ELSE rpbk1 
+            END
+        ELSE 
+            -- Jika bulan tagihan bukan bulan berjalan
+            CASE 
+                WHEN TO_CHAR(SYSDATE, 'YYYYMMDD') <= 
+                     SUBSTR(TGLJTTEMPO, 5, 4) || SUBSTR(TGLJTTEMPO, 3, 2) || SUBSTR(TGLJTTEMPO, 1, 2) 
+                THEN 0 
+                ELSE 
+                    CASE 
+                        WHEN BLTH = TO_CHAR(ADD_MONTHS(SYSDATE, -1), 'YYYYMM') 
+                        THEN rpbk2 
+                        ELSE rpbk3 
+                    END
+            END
+    END AS rpbk
+FROM gapura.dpp
+WHERE idpel = '111001252850'
+AND TGLTRANS = '20250319';
+
+
+

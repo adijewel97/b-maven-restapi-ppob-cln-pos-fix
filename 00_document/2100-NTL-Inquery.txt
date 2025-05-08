@@ -1,0 +1,126 @@
+IKAN
+1) inquery
+inq : 210040300041000100000511504000000000001202501091604466017070080061023008CA011122112005828000
+res : 21105030004102010004051150436000000008660000000000000012025010916044660170700800610000235008CA011122112005828012PENYAMBUNGAN BARU        2016041202022222            UMAR ABDI                9B990B3B680C48F0B6E658642709410411221                                   123            200000000086600000200000000086600000200000000000220101200000000000000000
+
+-----------------
+1) inquery rptag = 866000
+   -- 133 if RC != 0000 235 if RC = 0000
+   inq : 2100-4030004100010000-05-11504-000000000001-20241231101310-6017-07-0080061-023-   -008CA01-1122112005828-000
+         2100-4030004100010000-05-11504-000000000001-20241231101310-6017-07-0080061-023-007-008CA01-1122112005828-000
+         2100-4030004100010000-05-11504-000000000001-20250109160446-6017-07-0080061-023-008CA01-1122112005828-000
+   res : 2110-5030004102010004-05-11504-360-0-000000866000-000000000001-20241231101310-6017-07-0080061-0000-235-008CA01-1122112005828012PENYAMBUNGAN BARU        2016041202022222            UMAR ABDI                4E7B5BE34B6D4EB7910701-5C0C7F73AA11221                                   123            200000000086600000200000000086600000200000000000220101200000000000000000
+         2110-5030004102010004-05-11504-360-0-000000866000-000000000001-20241231101310-6017-07-0080061-0000-235-008CA01-1122112005828012PENYAMBUNGAN BARU        2016041202022222            UMAR ABDI                FF993D4B540E4F06B93DDEE0B14B0EB011221                                   123            200000000086600000200000000086600000200000000000220101200000000000000000
+   
+   --rc 0000=sukses
+   [
+    {
+        "status": "OK",
+        "serverResponse": "21105030004102010004051150436000000008660000000000000012024123110131060170700800610000235008CA011122112005828012PENYAMBUNGAN BARU        2016041202022222            UMAR ABDI                544B7FE686284C8597D2477BFC6FF94C11221                                   123            200000000086600000200000000086600000200000000000220101200000000000000000",
+        "serverResponseParsing": [
+            {
+                "MTI": "2110",
+                "bit_map": "5030004102010004",
+                "pan_len": "05",
+                "pan": "11504",
+                "iso_curr_code": "360",
+                "curr_minor_unit": "0",
+                "curr_value_amount": "000000866000",
+                "switcher_tan": "000000000001",
+                "dtl_trans": "20241231101310",
+                "merchant": "6017",
+                "bank_len": "07",
+                "bank_id": "0080061",
+                "response_code": "0000",
+                "apd_len": "235",
+                "switcher_id": "008CA01",
+                "register_num": "1122112005828",
+                "trans_code": "012",
+                "trans_name": "PENYAMBUNGAN BARU        ",
+                "register_date": "20160412",
+                "register_expire_date": "02022222",
+                "subscriber_id": "            ",
+                "subscriber_name": "UMAR ABDI                ",
+                "ref_num_srv": "544B7FE686284C8597D2477BFC6FF94C",
+                "service_unit": "11221",
+                "service_unit_address": "                                   ",
+                "service_unit_phone": "123            ",
+                "trans_amount_minor_unit": "2",
+                "trans_amount": "00000000086600000",
+                "serv_bill_minor_unit": "2",
+                "serv_bill_value": "00000000086600000",
+                "serv_bill_charge_admin_minor_unit": "2",
+                "serv_bill_charge_admin_value": "0000000000",
+                "apd2_len": "022",
+                "apd2_bill_comp_type": "01",
+                "apd2_bill_comp_minor_unit": "0",
+                "apd2_bill_comp_value": "12000000000000000"
+            }
+        ]
+    }
+]
+
+   -- rc 0011 = belum signon/login
+   [
+    {
+        "status": "OK",
+        "serverResponse": "21105030004102010000051150400000000000000000000000000012024123110131060170700800610011023008CA011122112005828000",
+        "serverResponseParsing": [
+            {
+                "MTI": "2110",
+                "bit_map": "5030004102010000",
+                "pan_len": "05",
+                "pan": "11504",
+                "iso_curr_code": "000",
+                "curr_minor_unit": "0",
+                "curr_value_amount": "000000000000",
+                "switcher_tan": "000000000001",
+                "dtl_trans": "20241231101310",
+                "merchant": "6017",
+                "bank_len": "07",
+                "bank_id": "0080061",
+                "response_code": "0011",
+                "apd_len": "023",
+                "switcher_id": "008CA01",
+                "register_num": "1122112005828",
+                "trans_code": "000"
+            }
+        ]
+    }
+]
+   
+
+SELECT 
+    BLTH, 
+    rptag, 
+    TGLJTTEMPO, 
+    rpbk1, 
+    rpbk2, 
+    rpbk3, 
+    TO_CHAR(SYSDATE, 'YYYYMMDD') AS psysdate, 
+    CASE 
+        WHEN BLTH = TO_CHAR(SYSDATE, 'YYYYMM') THEN 
+            -- Jika bulan tagihan adalah bulan berjalan
+            CASE 
+                WHEN TO_CHAR(SYSDATE, 'YYYYMMDD') <= 
+                     SUBSTR(TGLJTTEMPO, 5, 4) || SUBSTR(TGLJTTEMPO, 3, 2) || SUBSTR(TGLJTTEMPO, 1, 2) 
+                THEN 0 
+                ELSE rpbk1 
+            END
+        ELSE 
+            -- Jika bulan tagihan bukan bulan berjalan
+            CASE 
+                WHEN TO_CHAR(SYSDATE, 'YYYYMMDD') <= 
+                     SUBSTR(TGLJTTEMPO, 5, 4) || SUBSTR(TGLJTTEMPO, 3, 2) || SUBSTR(TGLJTTEMPO, 1, 2) 
+                THEN 0 
+                ELSE 
+                    CASE 
+                        WHEN BLTH = TO_CHAR(ADD_MONTHS(SYSDATE, -1), 'YYYYMM') 
+                        THEN rpbk2 
+                        ELSE rpbk3 
+                    END
+            END
+    END AS rpbk
+FROM gapura.dpp
+WHERE idpel = '111001252850'
+AND TGLTRANS = '20250319';

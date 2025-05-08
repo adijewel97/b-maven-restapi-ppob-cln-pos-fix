@@ -1,0 +1,13 @@
+
+update gapura.dpp
+set KDPP=null, TGLBAYAR=null, JAMBAYAR=null, KDGERAK='12', TGLTRANS=null, USERID=null, TGLSETTLE=null, REFNUM=null, MERCHANT=null, SREFNUM=null
+where idpel = '111001252850'
+--and TGLTRANS = '20250428'
+and blth in ('202502');
+
+
+delete GAPURA.CDCMOD_EL_POST_LOG_TRAN a
+WHERE CDM_LT_SID = '008CA01'
+AND TO_DATE(CDM_LT_LOGGED, 'YYYY-MM-DD HH24:MI:SS') >= TO_DATE('2025-04-23 06:36:57', 'YYYY-MM-DD HH24:MI:SS');
+
+commit;
